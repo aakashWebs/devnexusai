@@ -26,3 +26,10 @@ Keep this file concise (<24 KB). Detailed procedures live in `.agents/skills/*/S
 ## Reporting
 - Maintain `artifacts/reports/phase-status.md` during multi-phase work.
 - List skipped checks with reason and note any risk or unverified assumption.
+
+## Release Rules (PyPI / GitHub)
+- PyPI package name is `devnexusai` (`pipx install devnexusai`); do NOT use `devnexus` (unrelated package on PyPI). CLI command is `devnexus`.
+- PyPI locks every version forever: bump `version` in `pyproject.toml`, `src/devnexus/__init__.py`, and `CHANGELOG.md` before tagging `vX.Y.Z` (patch `0.1.1` bug fix, minor `0.2.0` feature, major `1.0.0` breaking).
+- Publish via `.github/workflows/publish.yml` (GitHub Actions OIDC Trusted Publishing, env `pypi` / `testpypi`, no API tokens).
+- Keep `DevNexusAI_End_to_End_Implementation_Blueprint.docx` private and git-ignored.
+- Never push directly to `main`; push a feature branch and merge via PR on GitHub.

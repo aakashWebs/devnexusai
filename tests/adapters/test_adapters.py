@@ -42,10 +42,14 @@ def test_detect_and_capability_matrix() -> None:
     rows = capability_matrix(ROOT)
     by_id = {r["id"]: r for r in rows}
     assert set(by_id.keys()) == set(EXPECTED_IDES)
-    assert by_id["antigravity"]["runtime_status"] == "verified_active"
+    assert by_id["antigravity"]["runtime_status"] in {"verified_active", "not_detected"}
     # Non-Antigravity IDEs must never falsely claim verified runtime.
     for ide_id in EXPECTED_IDES[1:]:
         assert by_id[ide_id]["runtime_status"] in {"detected_unverified", "not_detected"}
+    det_ag = detect_ide({"id": "antigravity", "name": "Antigravity", "detection": {"cli": ["python"]}})
+    assert det_ag["runtime_status"] == "verified_active"
+    det_other = detect_ide({"id": "cursor", "name": "Cursor", "detection": {"cli": ["python"]}})
+    assert det_other["runtime_status"] == "detected_unverified"
     det = detect_ide({"id": "fake", "name": "Fake", "detection": {"cli": ["definitely_missing_ide_xyz"]}})
     assert det["detected"] is False
     assert det["runtime_status"] == "not_detected"

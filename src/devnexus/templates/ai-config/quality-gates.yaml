@@ -1,0 +1,14 @@
+version: "1.0"
+gates:
+  - id: okf-validation
+    kind: knowledge
+    required: true
+    command: ["devnexus", "validate"]
+  - id: secret-scan
+    kind: security
+    required: true
+    builtin: secret_scan
+  - id: diff-hygiene
+    kind: diff
+    required: false
+    builtin: diff_hygiene

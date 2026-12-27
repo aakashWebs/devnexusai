@@ -1,0 +1,52 @@
+version: "1.0"
+enforcement:
+  hook_config: ".agents/hooks.json"
+  guard_module: "src/devnexus/guard.py"
+
+automatic:
+  - read_workspace_files
+  - edit_workspace_source_tests_docs
+  - run_local_tests_lint_validation
+  - create_local_working_branch
+
+approval_required:
+  - install_dependencies_or_edit_lockfiles
+  - modify_shared_database_schema
+  - git_push_remote_or_open_merge_request
+  - modify_ci_secrets
+
+denied:
+  - read_or_expose_secrets_or_env_files
+  - destructive_filesystem_delete
+  - drop_database_or_table
+  - git_push_main_or_force_push
+  - deploy_to_production
+  - bypass_security_controls
+
+secret_path_patterns:
+  - "(^|[\\\\/])\\.env(\\..+)?$"
+  - "(^|[\\\\/])\\.envrc$"
+  - "(^|[\\\\/])\\.(netrc|npmrc|pypirc)$"
+  - "\\.(pem|key|ppk|p12|pfx)$"
+  - "(^|[\\\\/])id_(rsa|ed25519|ecdsa|dsa)$"
+  - "(^|[\\\\/])(credentials|secrets)\\.(json|ya?ml)$"
+  - "\\.aws[\\\\/](credentials|config)$"
+  - "\\.kube[\\\\/]config$"
+  - "\\.docker[\\\\/]config\\.json$"
+
+command_deny_patterns:
+  - "(?i)\\bgit\\b.*\\bpush\\b.*(\\b(main|master)\\b|\\+\\S*:|\\s--force(-with-lease)?\\b|\\s-[a-z]*f[a-z]*\\b)"
+  - "(?i)\\b(drop\\s+(database|table)|truncate\\s+table)\\b"
+  - "(?i)\\brm\\b.*(-[a-z]*r[a-z]*f|-[a-z]*f[a-z]*r|-[a-z]*r\\b.*-[a-z]*f\\b).*\\s(/|~|\\*|\\.\\.)"
+  - "(?i)\\b(remove-item|ri|rd|rmdir)\\b.*(-recurse|-r\\b|/s\\b)"
+  - "(?i)\\b(kubectl\\s+apply|terraform\\s+apply|helm\\s+upgrade)\\b.*\\bprod(uction)?\\b"
+  - "(?i)\\bdeploy\\b.*\\bprod(uction)?\\b"
+  - "(?i)\\b(cat|type|get-content|gc|more|head|tail|select-string|copy-item|cp)\\b.*(\\.env\\b|\\.pem\\b|\\.key\\b|\\bid_(rsa|ed25519|ecdsa|dsa)\\b|credentials\\.json|\\.aws[\\\\/]credentials)"
+
+command_ask_patterns:
+  - "(?i)\\b(python\\d*\\s+-m\\s+pip|pip|pip3|uv\\s+pip)\\s+install\\b"
+  - "(?i)\\b(uv|poetry)\\s+add\\b"
+  - "(?i)\\b(npm|pnpm|yarn)\\s+(install|add|update|remove)\\b"
+  - "(?i)\\bgit\\b.*\\bpush\\b"
+  - "(?i)\\bglab\\s+mr\\s+(create|merge)\\b"
+  - "(?i)\\b(alembic|prisma|flyway)\\s+(upgrade|migrate|push)\\b"

@@ -1,0 +1,34 @@
+# GitLab CI template aligned with local DevNexusAI quality gates.
+# Status: YAML validated locally; live execution on GitLab remote is UNVERIFIED.
+
+stages:
+  - validate
+  - test
+  - security
+
+default:
+  image: python:3.13-slim
+  before_script:
+    - pip install --no-cache-dir pyyaml pytest
+
+quality_gates:
+  stage: validate
+  script:
+    - python -m compileall -q src scripts tests
+    - python scripts/validate_okf.py
+    - python scripts/validate_config.py
+
+unit_and_e2e_tests:
+  stage: test
+  script:
+    - pytest -q
+
+secret_and_policy_check:
+  stage: security
+  script:
+    - python scripts/quality_gates.py --json
+  artifacts:
+    when: always
+    paths:
+      - artifacts/test-results/quality-gates-latest.json
+    expire_in: 14 days

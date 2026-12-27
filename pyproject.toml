@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devnexusai"
+version = "0.1.0"
+description = "IDE-agnostic AI-first software engineering orchestration framework and CLI."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+  { name = "DevNexusAI Contributors" },
+]
+keywords = ["ai", "agents", "orchestration", "ide", "developer-tools"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development",
+  "Typing :: Typed",
+]
+dependencies = [
+  "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/aakashWebs/devnexusai"
+Repository = "https://github.com/aakashWebs/devnexusai"
+Issues = "https://github.com/aakashWebs/devnexusai/issues"
+Changelog = "https://github.com/aakashWebs/devnexusai/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+release = [
+  "build>=1.0",
+  "twine>=5.0",
+  "pip-audit>=2.7",
+]
+
+[project.scripts]
+devnexus = "devnexus.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["devnexus*"]
+
+[tool.setuptools.package-data]
+devnexus = [
+  "py.typed",
+  "templates/*.md",
+  "templates/*.json",
+  "templates/agents/*.md",
+  "templates/skills/*/*.md",
+  "templates/ai-config/*.yaml",
+  "templates/adapters/*/*.yaml",
+  "templates/knowledge/*.md",
+  "templates/knowledge/*/*.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

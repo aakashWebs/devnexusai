@@ -1,0 +1,32 @@
+id: windsurf
+name: Windsurf
+official_docs:
+  - https://docs.windsurf.com
+verified_date: "2026-12-28"
+detection:
+  cli: [windsurf]
+  home_dirs: [.codeium/windsurf]
+  env_markers: []
+native_paths:
+  rules: .windsurf/rules/devnexusai.md
+  agents: null
+  skills: .windsurf/workflows
+  hooks: null
+  mcp: "~/.codeium/windsurf/mcp_config.json"
+capabilities:
+  agent_delegation: partial
+  custom_agents: unsupported
+  skills: partial
+  rules_instructions: supported
+  mcp: supported
+  hooks: unsupported
+  terminal_access: supported
+  browser_automation: not_verified
+  file_operations: supported
+  permission_controls: partial
+fallbacks:
+  custom_agents: "Inline role guidance into .windsurf/rules/devnexusai.md."
+  skills: "Map key workflows to .windsurf/workflows/<name>.md."
+  hooks: "No PreToolUse hook synced; enforce via scripts/quality_gates.py and Cascade approval prompts."
+  mcp: "Global ~/.codeium/windsurf/mcp_config.json not modified automatically; provide template only."
+notes: "Official .windsurf/rules/, .windsurf/workflows/, and global mcp_config.json verified via docs search; live runtime not verified."

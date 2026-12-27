@@ -1,0 +1,34 @@
+version: "1.0"
+gates:
+  - id: python-syntax
+    kind: syntax
+    required: true
+    command: ["python", "-m", "compileall", "-q", "src", "scripts", "tests"]
+  - id: okf-validation
+    kind: knowledge
+    required: true
+    command: ["python", "scripts/validate_okf.py"]
+  - id: config-validation
+    kind: config
+    required: true
+    command: ["python", "scripts/validate_config.py"]
+  - id: unit-and-e2e-tests
+    kind: tests
+    required: true
+    command: ["pytest", "-q"]
+  - id: secret-scan
+    kind: security
+    required: true
+    builtin: secret_scan
+  - id: diff-hygiene
+    kind: diff
+    required: false
+    builtin: diff_hygiene
+  - id: external-playwright-e2e
+    kind: e2e
+    required: false
+    skip_reason: "Playwright CLI not installed in environment"
+  - id: external-gitlab-ci
+    kind: ci
+    required: false
+    skip_reason: "No GitLab remote or glab CLI configured"

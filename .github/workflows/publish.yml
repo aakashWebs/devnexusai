@@ -1,0 +1,88 @@
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Target package index
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install build and check tools
+        run: python -m pip install --upgrade pip build twine pip-audit pytest
+      - name: Verify tag matches package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python -c "import os, tomllib; tag = os.environ['GITHUB_REF_NAME'].lstrip('v'); ver = tomllib.loads(open('pyproject.toml','rb').read().decode())['project']['version']; assert tag == ver, f'tag {tag} != pyproject {ver}'"
+      - name: Run tests and dependency audit
+        run: |
+          pytest -q
+          pip-audit
+      - name: Build sdist and wheel
+        run: python -m build
+      - name: Validate distributions with twine
+        run: python -m twine check --strict dist/*
+      - name: Smoke-test wheel in clean directory
+        run: |
+          python -m venv /tmp/smoke-venv
+          /tmp/smoke-venv/bin/pip install dist/*.whl
+          mkdir -p /tmp/smoke-proj && cd /tmp/smoke-proj
+          /tmp/smoke-venv/bin/devnexus --version
+          /tmp/smoke-venv/bin/devnexus init
+          /tmp/smoke-venv/bin/devnexus setup
+          /tmp/smoke-venv/bin/devnexus doctor --strict
+          /tmp/smoke-venv/bin/devnexus analyse
+          /tmp/smoke-venv/bin/devnexus validate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish-testpypi:
+    if: github.event_name == 'workflow_dispatch' && inputs.repository == 'testpypi'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/devnexusai
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  publish-pypi:
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.repository == 'pypi')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/devnexusai
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

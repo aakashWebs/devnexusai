@@ -1,0 +1,32 @@
+id: cline
+name: Cline
+official_docs:
+  - https://docs.cline.bot
+verified_date: "2026-12-28"
+detection:
+  cli: [cline]
+  home_dirs: [.cline]
+  env_markers: []
+native_paths:
+  rules: .clinerules/devnexusai.md
+  agents: null
+  skills: .clinerules/workflows
+  hooks: .clinerules/hooks/PreToolUse
+  mcp: "~/.cline/data/settings/cline_mcp_settings.json"
+capabilities:
+  agent_delegation: unsupported
+  custom_agents: unsupported
+  skills: partial
+  rules_instructions: supported
+  mcp: supported
+  hooks: supported
+  terminal_access: supported
+  browser_automation: not_verified
+  file_operations: supported
+  permission_controls: partial
+fallbacks:
+  agent_delegation: "Execute Planner -> Developer -> QA -> Reviewer sequentially in one session."
+  custom_agents: "Inline role definitions inside .clinerules/devnexusai.md."
+  skills: "Generate workflow guides in .clinerules/workflows/."
+  mcp: "Global cline_mcp_settings.json not modified automatically; emit project template only."
+notes: "Official .clinerules/, workflows/, hooks/PreToolUse JSON contract, and cline_mcp_settings.json verified via docs search; live runtime not verified."

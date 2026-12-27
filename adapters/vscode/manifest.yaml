@@ -1,0 +1,30 @@
+id: vscode
+name: Visual Studio Code (GitHub Copilot)
+official_docs:
+  - https://code.visualstudio.com/docs/copilot/customization/overview
+verified_date: "2026-12-28"
+detection:
+  cli: [code]
+  home_dirs: [.vscode]
+  env_markers: [VSCODE_PID]
+native_paths:
+  rules: .github/copilot-instructions.md
+  agents: .github/agents
+  skills: .github/skills
+  hooks: null
+  mcp: .vscode/mcp.json
+capabilities:
+  agent_delegation: partial
+  custom_agents: supported
+  skills: supported
+  rules_instructions: supported
+  mcp: supported
+  hooks: unsupported
+  terminal_access: supported
+  browser_automation: not_verified
+  file_operations: supported
+  permission_controls: partial
+fallbacks:
+  hooks: "No PreToolUse hook synced; rely on VS Code tool approval prompts and scripts/quality_gates.py."
+  agent_delegation: "Select custom agents from .github/agents/*.agent.md in Copilot Chat mode picker."
+notes: "Official .github/copilot-instructions.md, .github/agents/*.agent.md, .github/skills/, and .vscode/mcp.json format verified via docs search; live runtime not verified."

@@ -1,0 +1,29 @@
+id: claude-code
+name: Claude Code
+official_docs:
+  - https://docs.anthropic.com/en/docs/claude-code
+verified_date: "2026-12-28"
+detection:
+  cli: [claude]
+  home_dirs: [.claude]
+  env_markers: [CLAUDECODE]
+native_paths:
+  rules: CLAUDE.md
+  agents: .claude/agents
+  skills: .claude/skills
+  hooks: .claude/settings.json
+  mcp: .mcp.json
+capabilities:
+  agent_delegation: supported
+  custom_agents: supported
+  skills: supported
+  rules_instructions: supported
+  mcp: supported
+  hooks: supported
+  terminal_access: supported
+  browser_automation: not_verified
+  file_operations: supported
+  permission_controls: supported
+fallbacks:
+  browser_automation: "Use Playwright MCP or Antigravity browser when browser verification is required."
+notes: "Official CLAUDE.md, .claude/agents/, .claude/skills/, .claude/settings.json (hooks + permissions), and .mcp.json verified via docs search; live runtime not verified."

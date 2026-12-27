@@ -1,0 +1,30 @@
+id: roo-code
+name: Roo Code
+official_docs:
+  - https://docs.roocode.com
+verified_date: "2026-12-28"
+detection:
+  cli: []
+  home_dirs: [.roo]
+  env_markers: []
+native_paths:
+  rules: .roo/rules/devnexusai.md
+  agents: .roomodes
+  skills: .roo/rules
+  hooks: null
+  mcp: .roo/mcp.json
+capabilities:
+  agent_delegation: partial
+  custom_agents: supported
+  skills: partial
+  rules_instructions: supported
+  mcp: supported
+  hooks: unsupported
+  terminal_access: supported
+  browser_automation: not_verified
+  file_operations: supported
+  permission_controls: partial
+fallbacks:
+  skills: "Emit concise skill index into .roo/rules/devnexusai-skills.md referencing .agents/skills/."
+  hooks: "No PreToolUse hook synced; enforce via .roomodes tool groups and scripts/quality_gates.py."
+notes: "Official .roo/rules/, .roomodes (YAML), and .roo/mcp.json verified via docs search; live runtime not verified."

@@ -1,0 +1,91 @@
+# Python caches & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build & packaging artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+*.whl
+wheels/
+
+# Test, lint & coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit*.xml
+
+# Secrets & local env
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs, temp & OS files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+logs/
+tmp/
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE temporary & local-only files (keeps tracked IDE adapter configs)
+.idea/
+*.iml
+.vscode/.history/
+.vscode/*.log
+.vscode/settings.local.json
+.vscode/launch.local.json
+.cursor/cache/
+.claude/settings.local.json
+*.sublime-workspace
+
+# Generated temporary reports & local runtime data
+artifacts/test-results/*.tmp
+artifacts/test-results/*.log
+artifacts/test-results/*.json
+artifacts/reports/*.tmp
+artifacts/runtime/
+
+# Generated IDE adapter configs (regenerate via `devnexus setup` or `python scripts/ide_sync.py sync --ide all`)
+# Note: keeps .github/workflows/ tracked
+.claude/
+.clinerules/
+.cursor/
+.github/copilot-instructions.md
+.github/agents/
+.github/skills/
+.mcp.json
+.roo/
+.roomodes
+.vscode/
+.windsurf/
+CLAUDE.md
+
+# Private reference documents (kept locally, excluded from Git)
+DevNexusAI_End_to_End_Implementation_Blueprint.docx

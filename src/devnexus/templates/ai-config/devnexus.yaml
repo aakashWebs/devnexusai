@@ -1,0 +1,108 @@
+framework: DevNexusAI
+version: "2.0.0"
+architecture: three-layer-ide-agnostic
+
+core:
+  instructions: AGENTS.md
+  specs_dir: specs
+  knowledge_dir: knowledge
+  knowledge_index: knowledge/index.md
+  routing_config: ai-config/task-routing.yaml
+  permissions_config: ai-config/permissions.yaml
+  quality_gates_config: ai-config/quality-gates.yaml
+  agents_dir: .agents/agents
+  skills_dir: .agents/skills
+  engine_package: src/devnexus
+  scripts_dir: scripts
+
+agents:
+  - id: planner
+    source: .agents/agents/planner.md
+    access: read-write-plans
+    role: Ordered task planning, risks, and acceptance criteria
+  - id: developer
+    source: .agents/agents/developer.md
+    access: read-write-assigned-code
+    role: Scoped implementation and unit tests
+  - id: qa-engineer
+    source: .agents/agents/qa-engineer.md
+    access: read-write-tests
+    role: Test authoring, execution, and failure reporting
+  - id: code-reviewer
+    source: .agents/agents/code-reviewer.md
+    access: read-only
+    role: Independent diff, edge-case, and security review
+
+skills:
+  - requirement-analysis
+  - architecture-design
+  - backend-development
+  - frontend-development
+  - database-design
+  - api-development
+  - debugging
+  - testing
+  - code-review
+  - security-audit
+  - documentation
+  - devops
+
+adapters:
+  - id: antigravity
+    manifest: adapters/antigravity/manifest.yaml
+  - id: cursor
+    manifest: adapters/cursor/manifest.yaml
+  - id: vscode
+    manifest: adapters/vscode/manifest.yaml
+  - id: claude-code
+    manifest: adapters/claude-code/manifest.yaml
+  - id: windsurf
+    manifest: adapters/windsurf/manifest.yaml
+  - id: cline
+    manifest: adapters/cline/manifest.yaml
+  - id: roo-code
+    manifest: adapters/roo-code/manifest.yaml
+
+integrations:
+  mcp:
+    config_policy: "Never commit tokens; use env interpolation or IDE OAuth."
+    known_servers:
+      - id: stitch
+        transport: managed-by-ide
+        status_note: "Connected in current Antigravity session"
+  git:
+    cli: git
+    protected_branches: [main, master]
+    providers: [github, gitlab]
+  testing:
+    unit: pytest
+    e2e_browser: playwright
+    frd_e2e: hercules
+  filesystem:
+    scope: workspace-only
+  cicd:
+    templates: [.gitlab-ci.yml]
+  infrastructure:
+    container_cli: docker
+
+required_capabilities:
+  - agent_delegation
+  - custom_agents
+  - skills
+  - rules_instructions
+  - mcp
+  - hooks
+  - terminal_access
+  - browser_automation
+  - file_operations
+  - permission_controls
+
+workflows:
+  - implement_feature
+  - fix_bug
+  - review_code
+  - generate_tests
+  - analyse_requirements
+  - update_documentation
+  - investigate_performance
+  - prepare_git_changes

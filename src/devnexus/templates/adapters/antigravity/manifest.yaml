@@ -1,0 +1,29 @@
+id: antigravity
+name: Google Antigravity
+official_docs:
+  - https://antigravity.google/docs
+verified_date: "2026-12-28"
+detection:
+  cli: [agy, antigravity]
+  home_dirs: [.gemini/antigravity, .gemini/config]
+  env_markers: [ANTIGRAVITY_AGENT]
+native_paths:
+  rules: [AGENTS.md, GEMINI.md]
+  agents: .agents/agents
+  skills: .agents/skills
+  hooks: .agents/hooks.json
+  mcp: "~/.gemini/config/mcp_config.json (or .agents/plugins/<name>/mcp_config.json)"
+capabilities:
+  agent_delegation: supported
+  custom_agents: supported
+  skills: supported
+  rules_instructions: supported
+  mcp: supported
+  hooks: supported
+  terminal_access: supported
+  browser_automation: supported
+  file_operations: supported
+  permission_controls: supported
+fallbacks:
+  mcp_workspace_file: "Do not create .agents/mcp_config.json; configure globally or inside a plugin."
+notes: "Verified live in this workspace (rules, 12 skills, 4 core subagents, PreToolUse hook, StitchMCP)."

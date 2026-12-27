@@ -1,0 +1,65 @@
+version: "1.0"
+default_task_type: feature
+
+routes:
+  feature:
+    keywords: [feature, add, implement, create, build, new, endpoint, support]
+    knowledge_domains: [project, architecture, api, business]
+    skills: [requirement-analysis, architecture-design, backend-development, testing, code-review]
+    agents: [planner, developer, qa-engineer, code-reviewer]
+    approvals: []
+
+  bug_fix:
+    keywords: [bug, fix, defect, error, fail, broken, regression, crash, wrong, issue]
+    knowledge_domains: [architecture, api, operations]
+    skills: [debugging, backend-development, testing, code-review]
+    agents: [developer, qa-engineer, code-reviewer]
+    approvals: []
+
+  refactoring:
+    keywords: [refactor, cleanup, simplify, rename, restructure, deduplicate, extract]
+    knowledge_domains: [architecture, project]
+    skills: [architecture-design, backend-development, testing, code-review]
+    agents: [planner, developer, qa-engineer, code-reviewer]
+    approvals: []
+
+  code_review:
+    keywords: [review, audit, diff, pr, mr, inspect, security review]
+    knowledge_domains: [architecture, business, decisions]
+    skills: [code-review, security-audit]
+    agents: [code-reviewer]
+    approvals: []
+
+  testing:
+    keywords: [test, tests, pytest, qa, e2e, playwright, hercules, coverage, regression]
+    knowledge_domains: [architecture, integrations, operations]
+    skills: [testing]
+    agents: [qa-engineer]
+    approvals: []
+
+  documentation:
+    keywords: [doc, docs, documentation, readme, guide, adr, knowledge, okf, runbook]
+    knowledge_domains: [project, architecture, decisions, operations]
+    skills: [documentation]
+    agents: [code-reviewer]
+    approvals: []
+
+  database:
+    keywords: [database, db, schema, migration, sql, table, index, query]
+    knowledge_domains: [database, architecture, business]
+    skills: [database-design, backend-development, testing, security-audit]
+    agents: [planner, developer, qa-engineer]
+    approvals: [modify_shared_database_schema]
+
+  devops:
+    keywords: [ci, cd, pipeline, gitlab, docker, deploy, deployment, infra, hook, release]
+    knowledge_domains: [operations, integrations, decisions]
+    skills: [devops, security-audit, testing]
+    agents: [developer, qa-engineer, code-reviewer]
+    approvals: [git_push_remote_or_open_merge_request, deploy_to_production]
+
+role_mapping:
+  architect: "Handled via architecture-design skill inside planner/developer"
+  security-reviewer: "Handled via security-audit skill inside code-reviewer"
+  documentation-agent: "Handled via documentation skill inside developer/code-reviewer"
+  devops-engineer: "Handled via devops skill inside developer/qa-engineer"

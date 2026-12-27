@@ -1,0 +1,31 @@
+id: cursor
+name: Cursor
+official_docs:
+  - https://docs.cursor.com
+verified_date: "2026-12-28"
+detection:
+  cli: [cursor]
+  home_dirs: [.cursor]
+  env_markers: [CURSOR_TRACE_ID]
+native_paths:
+  rules: .cursor/rules/devnexusai.mdc
+  agents: null
+  skills: .cursor/rules/devnexusai-skills.mdc
+  hooks: null
+  mcp: .cursor/mcp.json
+capabilities:
+  agent_delegation: partial
+  custom_agents: partial
+  skills: partial
+  rules_instructions: supported
+  mcp: supported
+  hooks: unsupported
+  terminal_access: supported
+  browser_automation: not_verified
+  file_operations: supported
+  permission_controls: partial
+fallbacks:
+  custom_agents: "Emit specialist roles and routing table into .cursor/rules/devnexusai-agents.mdc."
+  skills: "Emit concise skill index pointing to .agents/skills/*/SKILL.md; load on demand."
+  hooks: "No native PreToolUse hook synced; enforce via scripts/quality_gates.py and OS/IDE approvals."
+notes: "Official .mdc rules and .cursor/mcp.json verified via docs search; live IDE runtime not verified."
